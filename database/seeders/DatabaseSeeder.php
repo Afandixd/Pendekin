@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use App\Models\Link;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -13,16 +12,13 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     *
+     * Dijalankan Jenkins di SETIAP deploy, jadi harus idempotent.
+     * Kode "contoh" harus sama dengan SMOKE_CODE di Jenkinsfile.
+     * Jangan pakai factory: image runtime di-install dengan --no-dev.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User']
-        );
-
         Link::updateOrCreate(
             ['code' => 'contoh'],
             [
