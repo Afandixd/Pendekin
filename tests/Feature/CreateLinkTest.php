@@ -54,6 +54,34 @@ class CreateLinkTest extends TestCase
         ])->assertStatus(422);
     }
 
+    public function test_link_kedaluwarsa_bisa_dibuat_dan_redirect_410(): void
+    {
+        $this->postJson('/api/links', [
+            'url' => 'https://tokoku.com',
+            'alias' => 'lama',
+            'expires_at' => now()->subDay()->toDateTimeString(),
+        ])->assertStatus(201);
+
+        $this->get('/lama')->assertStatus(410);
+    }
+
+    public function test_link_nonaktif_bisa_dibuat_dan_redirect_410(): void
+    {
+        $this->postJson('/api/links', [
+            'url' => 'https://tokoku.com',
+            'alias' => 'mati',
+            'is_active' => false,
+        ])->assertStatus(201)->assertJson(['is_active' => false]);
+
+        $this->get('/mati')->assertStatus(410);
+    }
+
+    public function test_expires_at_dan_is_active_harus_valid(): void
+    {
+        $this->postJson('/api/links', ['url' => 'https://a.com', 'expires_at' => 'kemarin-lusa'])->assertStatus(422);
+        $this->postJson('/api/links', ['url' => 'https://a.com', 'is_active' => 'mungkin'])->assertStatus(422);
+    }
+
     public function test_url_tujuan_harus_http_atau_https(): void
     {
         foreach (['tokoku.com', 'ftp://tokoku.com'] as $url) {
