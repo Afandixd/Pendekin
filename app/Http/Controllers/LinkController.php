@@ -25,7 +25,7 @@ class LinkController extends Controller
             'url' => ['required', 'url:http,https', 'max:2048'],
             'alias' => [
                 'nullable',
-                'regex:/^[A-Za-z0-9_ -]+$/',
+                'regex:/^[A-Za-z0-9-]+$/',
                 'max:50',
                 Rule::unique('links', 'code')->ignore($existing?->id),
                 'not_in:health,api',
