@@ -33,9 +33,9 @@ class RedirectController extends Controller
             abort(404, 'Short link tidak ditemukan.');
         }
 
-        // if (!$link['is_active']) {
-        //     abort(410, 'Short link sudah dinonaktifkan.');
-        // }
+        if (!$link['is_active']) {
+            abort(410, 'Short link sudah dinonaktifkan.');
+        }
 
         if ($link['expires_at'] && now()->isAfter($link['expires_at'])) {
             abort(410, 'Short link sudah kedaluwarsa.');
