@@ -4,28 +4,99 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name', 'Pendekin') }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { color-scheme: light dark; }
-        body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
-        section { border-top: 1px solid #8884; padding: 16px 0; }
-        label { display: block; margin-top: 8px; }
-        input:not([type=checkbox]) { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; }
-        button { margin-top: 10px; padding: 6px 14px; font: inherit; cursor: pointer; }
-        pre { background: #8882; padding: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
-        small { opacity: .7; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { text-align: left; padding: 6px; border-bottom: 1px solid #8884; vertical-align: middle; white-space: nowrap; }
+        /* Palet Bauhaus: krem + tiga warna primer + gelap, semuanya flat. */
+        :root {
+            color-scheme: light;
+            --cream: #F6F1EA; --paper: #FFFDF9; --ink: #221A16; --navy: #263257;
+            --red: #FF6845; --blue: #2470F5; --yellow: #FDD236;
+            --ok: #1a7f37; --err: #b42318; --muted: #5c524c;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Outfit', system-ui, sans-serif; line-height: 1.5; }
+        main { max-width: 960px; margin: 0 auto; padding: 40px 16px 64px; }
+        a { color: var(--blue); }
+        code { font-family: ui-monospace, monospace; font-size: .9em; background: #2470f514; padding: 1px 5px; border-radius: 6px; }
+
+        /* Hero */
+        .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; margin-bottom: 48px; }
+        .hero h1 { margin: 0 0 16px; font-size: clamp(44px, 8vw, 84px); line-height: .95; font-weight: 800; letter-spacing: -.02em; text-transform: uppercase; }
+        .hero h1 > span { display: block; }
+        .hero h1 .light { font-weight: 400; }
+        .hero h1 .dot { color: var(--red); }
+        .hero p { margin: 0 0 24px; max-width: 42ch; color: var(--muted); font-size: 17px; }
+        /* Huruf P: batang = 3 sel di kolom 1, lengkungan = setengah lingkaran 2x2 dengan lubang krem. */
+        .shapes { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: column; grid-template-rows: repeat(3, auto); width: 100%; max-width: 360px; justify-self: end; }
+        .bowl { grid-column: 2 / 4; grid-row: 1 / 3; aspect-ratio: auto !important; border-radius: 0 50% 50% 0 / 0 50% 50% 0; position: relative; }
+        .bowl::after { content: ""; position: absolute; top: 50%; left: 30%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--cream); transform: translateY(-50%); }
+        .shapes i { aspect-ratio: 1; display: block; }
+        .q-tl { border-radius: 100% 0 0 0; } .q-tr { border-radius: 0 100% 0 0; }
+        .q-bl { border-radius: 0 0 0 100%; } .q-br { border-radius: 0 0 100% 0; }
+        .round { border-radius: 50%; } .d-right { border-radius: 0 50% 50% 0; }
+        .red { background: var(--red); } .blue { background: var(--blue); } .yellow { background: var(--yellow); } .black { background: var(--ink); }
+
+        /* Kartu */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        section { background: var(--paper); border-radius: 24px; padding: 24px; min-width: 0; }
+        section.wide { grid-column: 1 / -1; }
+        section.dark { background: var(--navy); color: var(--paper); }
+        section.dark code { background: #ffffff1f; }
+        h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+        h2::before { content: ""; width: 18px; height: 18px; flex: none; background: var(--mark, var(--red)); border-radius: var(--mark-r, 50%); }
+        .m-blue { --mark: var(--blue); --mark-r: 0; } .m-yellow { --mark: var(--yellow); --mark-r: 100% 0 0 0; } .m-red { --mark: var(--red); }
+
+        label { display: block; margin-top: 12px; font-weight: 500; }
+        input:not([type=checkbox]) { width: 100%; margin-top: 4px; padding: 10px 14px; font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 12px; }
+        input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+        label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 8px; }
+        input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); }
+        small { display: block; margin-top: 6px; color: var(--muted); }
+
+        button { margin-top: 16px; padding: 10px 22px; font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
+        button:hover { background: var(--navy); border-color: var(--navy); }
+        button.ghost { color: var(--ink); background: transparent; }
+        button.ghost:hover { background: var(--ink); color: var(--paper); }
+        section.dark button { color: var(--ink); background: var(--yellow); border-color: var(--yellow); }
+        section.dark button:hover { background: var(--paper); border-color: var(--paper); }
+
+        pre { background: var(--cream); padding: 12px; border-radius: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+        th, td { text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--cream); vertical-align: middle; white-space: nowrap; }
         /* Kolom tujuan mengisi sisa lebar; URL panjang dipotong "…", URL lengkap muncul saat kursor diarahkan. */
         td.url { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
-        td button { margin: 0 4px 0 0; padding: 2px 8px; }
-        .ok { color: #1a7f37; } .err { color: #cf222e; }
+        td button { margin: 0 4px 0 0; padding: 4px 12px; font-size: 13px; color: var(--ink); background: transparent; }
+        td button:hover { color: var(--paper); }
+        .ok { color: var(--ok); font-weight: 500; } .err { color: var(--err); font-weight: 500; }
+        section.dark .ok { color: #7ee2a0; } section.dark .err { color: #ffb4a3; }
+
+        @media (max-width: 720px) {
+            .hero, .grid { grid-template-columns: 1fr; }
+            .shapes { justify-self: start; max-width: 260px; order: -1; }
+        }
     </style>
 </head>
 <body>
-    <h1>Pendekin</h1>
+<main>
+    <header class="hero">
+        <div>
+            <h1><span>Pendekin</span><span>Link</span><span class="light">Kamu<span class="dot">.</span></span></h1>
+            <p>Ubah URL panjang jadi short link, pantau kliknya per hari, dan nonaktifkan kapan saja.</p>
+            <button type="button" onclick="document.getElementById('url').focus()">Mulai &rarr;</button>
+        </div>
+        <div class="shapes" aria-hidden="true">
+            <i class="red q-tl"></i><i class="black"></i><i class="yellow q-bl"></i>
+            <i class="blue bowl"></i>
+        </div>
+    </header>
 
-    <section>
-        <h2>Buat short link</h2>
+    <div class="grid">
+    <section class="wide">
+        <h2 class="m-red">Buat short link</h2>
         <form id="create">
             <label for="url">URL tujuan</label>
             <input id="url" name="url" type="text" placeholder="https://www.google.com" required>
@@ -33,43 +104,47 @@
             <input id="alias" name="alias" type="text" placeholder="huruf, angka, atau -">
             <small>Nama kode pilihan sendiri, misalnya <code>tubes</code> → <code>/tubes</code>. Kosongkan untuk kode acak 6 karakter. Alias milikmu yang sudah ada akan diperbarui.</small>
             <label><input id="inactive" type="checkbox"> Buat sebagai nonaktif (410)</label>
-            <button type="submit">Buat</button>
+            <button type="submit">Buat &rarr;</button>
         </form>
         <p id="create-status" aria-live="polite"></p>
         <p id="create-link"></p>
         <pre id="create-body" hidden></pre>
     </section>
 
-    <section>
-        <h2>Link saya</h2>
-        <p><small>Link dikenali lewat token pemilik yang disimpan di browser ini: <code id="token"></code>. Link tanpa pemilik (mis. <code>contoh</code> dari seeder untuk smoke test Jenkins) tidak tampil di sini.</small></p>
-        <button id="load">Muat daftar</button>
+    <section class="wide">
+        <h2 class="m-blue">Link saya</h2>
+        <button id="load" class="ghost">Muat daftar</button>
         <p id="list-status" aria-live="polite"></p>
+        <div class="table-wrap">
         <table id="list" hidden>
             <thead><tr><th>Kode</th><th>Tujuan</th><th>Status</th><th>Klik</th><th>Aksi</th></tr></thead>
             <tbody></tbody>
         </table>
+        </div>
         <pre id="stats" hidden></pre>
     </section>
 
     <section>
-        <h2>Tes redirect</h2>
+        <h2 class="m-yellow">Tes redirect</h2>
         <p>Cek status <code>/{kode}</code>: 302 ke URL tujuan, 404 kalau tidak ada atau sudah dihapus, 410 kalau nonaktif/kedaluwarsa.</p>
         <form id="open">
             <label for="code">Kode</label>
             <input id="code" type="text" list="my-codes" placeholder="pilih dari link saya atau ketik kode" autocomplete="off" required>
             <datalist id="my-codes"></datalist>
             <button type="submit">Cek status</button>
-            <button type="button" id="open-tab">Buka di tab baru</button>
+            <button type="button" id="open-tab" class="ghost">Buka di tab baru</button>
         </form>
         <p id="open-status" aria-live="polite"></p>
     </section>
 
-    <section>
-        <h2>Health</h2>
+    <section class="dark">
+        <h2 class="m-yellow">Health</h2>
+        <p>Cek apakah aplikasi dan database siap.</p>
         <button id="health">Cek /health</button>
         <p id="health-status" aria-live="polite"></p>
     </section>
+    </div>
+</main>
 
     <script>
         const $ = (id) => document.getElementById(id);
@@ -85,7 +160,6 @@
             return token;
         }
         const TOKEN = ownerToken();
-        $('token').textContent = TOKEN;
 
         const JSON_HEADERS = { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Owner-Token': TOKEN };
 
