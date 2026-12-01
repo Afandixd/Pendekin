@@ -260,6 +260,7 @@
 
         async function showStats(code) {
             const r = await request(`/api/links/${encodeURIComponent(code)}/stats`);
+            if (r.ok) loadList(); // samakan kolom Klik dengan total statistik
             $('stats').hidden = false;
             $('stats').textContent = r.ok
                 ? `Statistik /${code} — total ${r.data.total_clicks} klik\n` +
@@ -284,6 +285,8 @@
 
         $('load').addEventListener('click', loadList);
         loadList();
+        // Short link biasanya dibuka di tab lain; saat kembali ke tab ini, jumlah klik dimuat ulang.
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) loadList(); });
 
         $('open').addEventListener('submit', async (e) => {
             e.preventDefault();
