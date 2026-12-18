@@ -145,6 +145,7 @@
     </section>
     </div>
 </main>
+<footer style="text-align:center;padding:24px 0;font-size:14px;opacity:.7">Pendekin v1.1 · Kelompok 1 K01 · di-deploy otomatis lewat GitHub Actions</footer>
 
     <script>
         const $ = (id) => document.getElementById(id);
